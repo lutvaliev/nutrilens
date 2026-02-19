@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriLens — Food Nutrition Analyzer</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🥗</div>
+    <h1>NutriLens</h1>
+  </div>
+  <p class="tagline">Snap a photo of any food — get instant nutrition facts</p>
+</header>
+
+<div class="container">
+
+  <div class="upload-zone" id="uploadZone">
+    <div class="upload-icon">📷</div>
+    <h2>Analyze your food</h2>
+    <p class="subtitle">Take a photo, choose from gallery, or drag & drop</p>
+
+    <div class="pick-buttons">
+      <label class="pick-label" for="cameraInput">
+        <span class="icon">📸</span>
+        Take Photo
+      </label>
+      <label class="pick-label gallery" for="galleryInput">
+        <span class="icon">🖼️</span>
+        From Gallery
+      </label>
+    </div>
+
+    <p class="drag-hint">🖥️ Desktop: drag & drop a photo anywhere here</p>
+    <p class="processing-note" id="processingNote">⏳ Preparing image...</p>
+  </div>
+
+  <input type="file" id="cameraInput" accept="image/*" capture="environment">
+  <input type="file" id="galleryInput" accept="image/*">
+
+  <div class="preview-section" id="previewSection">
+    <div class="preview-card">
+      <div class="preview-img-wrap">
+        <img id="previewImg" src="" alt="Food preview">
+        <div class="preview-overlay">
+          <span class="food-name-tag">Ready to analyze</span>
+          <button class="btn-analyze" id="analyzeBtn">✨ Analyze</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="loading-spinner"></div>
+    <h3>Analyzing your food...</h3>
+    <p>AI is identifying ingredients and calculating nutrition facts</p>
+  </div>
+
+  <div class="error-card" id="errorCard">
+    <h3>⚠️ Couldn't analyze image</h3>
+    <p id="errorMsg">Please try a clearer photo of food.</p>
+    <button class="btn-reset" onclick="resetApp()">↩ Try again</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="results-header">
+      <h2 id="resultFoodName">Food Name</h2>
+      <span class="serving-badge" id="servingBadge">per serving</span>
+    </div>
+
+    <div class="macros-row">
+      <div class="macro-card calories">
+        <div class="macro-value" id="macroCalories">—</div>
+        <div class="macro-unit">kcal</div>
+        <div class="macro-label">Calories</div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-value" id="macroProtein">—</div>
+        <div class="macro-unit">g</div>
+        <div class="macro-label">Protein</div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-value" id="macroCarbs">—</div>
+        <div class="macro-unit">g</div>
+        <div class="macro-label">Carbs</div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-value" id="macroFat">—</div>
+        <div class="macro-unit">g</div>
+        <div class="macro-label">Fat</div>
+      </div>
+    </div>
+
+    <div class="details-card">
+      <div class="details-title">Detailed Breakdown</div>
+      <div id="detailsRows"></div>
+    </div>
+
+    <div class="details-card">
+      <div class="details-title">Vitamins & Minerals</div>
+      <div class="vitamins-grid" id="vitaminsGrid"></div>
+    </div>
+
+    <div class="ai-note" id="aiNote"></div>
+    <button class="btn-reset" onclick="resetApp()">↩ Analyze another food</button>
+  </div>
+
+</div>
+
+<!-- External JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
